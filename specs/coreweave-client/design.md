@@ -9,7 +9,8 @@ issuance, SSH keys, object-storage namespaces, tagging, long-running
 operations) — *not* the Kubernetes-shaped surface, which is delegated to
 `codecraftai-interop-kubernetes` via the kubeconfig this client mints.
 
-All calls accept `aspects: AspectsRest = DEFAULT_COREWEAVE_ASPECTS` so
+All calls accept `aspects: Optional[AspectsCoreweave] = None` (`None` applies
+the constructor's aspects, default `DEFAULT_COREWEAVE_ASPECTS`) so
 retry/backoff/timeout/logging are caller-driven. Credentials are typed
 (`CoreweaveApiCredential`). The client never imports anything from the
 Kubernetes SDK.

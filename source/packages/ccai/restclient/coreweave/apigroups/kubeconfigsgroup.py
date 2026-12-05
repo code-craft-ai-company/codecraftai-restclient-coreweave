@@ -15,10 +15,10 @@ __credits__ = []
 
 import os
 
-from typing import Any
+from typing import Any, Optional
 
 from ccai.restclient.coreweave.aspectscoreweave import (
-    AspectsCoreweave, DEFAULT_COREWEAVE_ASPECTS
+    AspectsCoreweave
 )
 from ccai.restclient.coreweave.exceptions.coreweaveerrors import (
     CoreweaveKubeconfigError
@@ -51,13 +51,13 @@ class KubeconfigsGroup:
         return
 
     def issue(self, *, cluster_id: str,
-              aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> CoreweaveKubeconfig:
+              aspects: Optional[AspectsCoreweave] = None) -> CoreweaveKubeconfig:
         """
             Issue a scoped kubeconfig for a CKS cluster.
 
             :param cluster_id: The cluster to issue a kubeconfig for.
-            :param aspects: Behaviour control for the call. The requested
-                TTL is taken from ``aspects.kubeconfig_ttl_seconds``.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects. The requested TTL is taken from ``aspects.kubeconfig_ttl_seconds``.
 
             :returns: A :class:`CoreweaveKubeconfig` carrying the YAML
                 payload, expiry, and API-server URL.
@@ -68,6 +68,8 @@ class KubeconfigsGroup:
         """
         validated_cluster = require_identifier(name="cluster_id",
                                                 value=cluster_id)
+
+        aspects = self._client.resolve_aspects(aspects=aspects)
 
         body = {"ttl_seconds": aspects.kubeconfig_ttl_seconds}
 

@@ -13,10 +13,10 @@ __credits__ = []
 
 import os
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from ccai.restclient.coreweave.aspectscoreweave import (
-    AspectsCoreweave, DEFAULT_COREWEAVE_ASPECTS
+    AspectsCoreweave
 )
 from ccai.restclient.coreweave.apigroups.groupsupport import collect_paged_items
 from ccai.restclient.coreweave.exceptions.coreweaveerrors import (
@@ -46,12 +46,13 @@ class AcceleratorsGroup:
         return
 
     def list_skus(self, *, project_id: str,
-                  aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> List[CoreweaveAcceleratorSku]:
+                  aspects: Optional[AspectsCoreweave] = None) -> List[CoreweaveAcceleratorSku]:
         """
             Enumerate the GPU SKU catalog of a project.
 
             :param project_id: The owning project identifier.
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: A list of :class:`CoreweaveAcceleratorSku` records.
 
@@ -81,13 +82,14 @@ class AcceleratorsGroup:
         return rtnval
 
     def require_sku(self, *, project_id: str, sku_name: str,
-                    aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> CoreweaveAcceleratorSku:
+                    aspects: Optional[AspectsCoreweave] = None) -> CoreweaveAcceleratorSku:
         """
             Resolve a single SKU by name, failing loudly when absent.
 
             :param project_id: The owning project identifier.
             :param sku_name: The catalog SKU name to resolve.
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: The matching :class:`CoreweaveAcceleratorSku`.
 

@@ -88,8 +88,9 @@ class CoreweaveClient(RestClientBase):
         :attr:`node_pools`, :attr:`accelerators`, :attr:`kubeconfigs`,
         :attr:`ssh_keys`, :attr:`object_namespaces`, :attr:`tags`,
         :attr:`operations`). Every behaviour-bearing call accepts an
-        ``aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS`` named-only
-        parameter; no behaviour-modifying decorators are used.
+        ``aspects: Optional[AspectsCoreweave] = None`` named-only
+        parameter; ``None`` applies the aspects given to the constructor. No
+        behaviour-modifying decorators are used.
     """
 
     def __init__(self, *, credential: BaseCredential,
@@ -276,6 +277,21 @@ class CoreweaveClient(RestClientBase):
         rtnval = self._operations
         return rtnval
 
+    def resolve_aspects(self, *, aspects: Optional[AspectsCoreweave]) -> AspectsCoreweave:
+        """
+            Resolve the aspects a call runs with: the explicit ``aspects``
+            argument when given, otherwise the aspects supplied to the
+            constructor.
+
+            :param aspects: The aspects passed to the call, or ``None``.
+
+            :returns: The :class:`AspectsCoreweave` to apply.
+        """
+        rtnval = aspects
+        if rtnval is None:
+            rtnval = self._aspects
+        return rtnval
+
     # ------------------------------------------------------------------
     # Authentication
     # ------------------------------------------------------------------
@@ -309,7 +325,7 @@ class CoreweaveClient(RestClientBase):
     def request_json(self, *, method: str, segments: Tuple[str, ...],
                      params: Optional[Dict[str, str]],
                      body: Optional[Dict[str, Any]],
-                     aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> Dict[str, Any]:
+                     aspects: Optional[AspectsCoreweave] = None) -> Dict[str, Any]:
         """
             Issue a single CoreWeave control-plane call and decode the JSON
             response body.
@@ -324,7 +340,8 @@ class CoreweaveClient(RestClientBase):
                 request leaf. Each must be a non-empty string.
             :param params: Optional query-string parameters.
             :param body: Optional request body serialized as JSON.
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: The decoded JSON object, or an empty dict for an empty
                 body.
@@ -332,6 +349,8 @@ class CoreweaveClient(RestClientBase):
             :raises: :class:`SemanticError` when a path segment is empty.
             :raises: :class:`CoreweaveAuthenticationError` on HTTP 401 / 403.
         """
+        aspects = self.resolve_aspects(aspects=aspects)
+
         leaf = compose_leaf(segments=segments)
 
         # NOT serialised here.  RestClientBase hands the body to requests as
@@ -369,7 +388,7 @@ class CoreweaveClient(RestClientBase):
     # ------------------------------------------------------------------
 
     def mint_kubeconfig(self, *, cluster_id: str,
-                        aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> CoreweaveKubeconfig:
+                        aspects: Optional[AspectsCoreweave] = None) -> CoreweaveKubeconfig:
         """
             Mint a scoped kubeconfig for a CKS cluster.
 
@@ -380,7 +399,8 @@ class CoreweaveClient(RestClientBase):
             API itself.
 
             :param cluster_id: The cluster to mint a kubeconfig for.
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: A :class:`CoreweaveKubeconfig` record.
 
@@ -391,18 +411,21 @@ class CoreweaveClient(RestClientBase):
         return rtnval
 
     def task_handle(self, *, operation_id: str,
-                    aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> CoreweaveTaskHandle:
+                    aspects: Optional[AspectsCoreweave] = None) -> CoreweaveTaskHandle:
         """
             Build a :class:`CoreweaveTaskHandle` for a long-running
             operation id.
 
             :param operation_id: The operation identifier (typically taken
                 from a 202-Accepted response).
-            :param aspects: The CoreWeave aspects supplying the poll cadence.
+            :param aspects: The CoreWeave aspects supplying the poll cadence;
+                ``None`` uses the client's aspects.
 
             :returns: A :class:`CoreweaveTaskHandle` implementing
                 :class:`ITaskHandle`.
         """
+        aspects = self.resolve_aspects(aspects=aspects)
+
         rtnval = CoreweaveTaskHandle(operation_id=operation_id,
                                      operations_group=self._operations,
                                      client_aspects=aspects)

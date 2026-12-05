@@ -11,10 +11,10 @@ __copyright__ = "Copyright 2026, Code Craft AI LLC"
 __credits__ = []
 
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from ccai.restclient.coreweave.aspectscoreweave import (
-    AspectsCoreweave, DEFAULT_COREWEAVE_ASPECTS
+    AspectsCoreweave
 )
 from ccai.restclient.coreweave.apigroups.groupsupport import collect_paged_items
 from ccai.restclient.coreweave.model.coreweavenodepool import CoreweaveNodePool
@@ -39,12 +39,13 @@ class NodePoolsGroup:
         return
 
     def list(self, *, cluster_id: str,
-             aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> List[CoreweaveNodePool]:
+             aspects: Optional[AspectsCoreweave] = None) -> List[CoreweaveNodePool]:
         """
             Enumerate the node pools of a CKS cluster.
 
             :param cluster_id: The owning cluster identifier.
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: A list of :class:`CoreweaveNodePool` records.
 

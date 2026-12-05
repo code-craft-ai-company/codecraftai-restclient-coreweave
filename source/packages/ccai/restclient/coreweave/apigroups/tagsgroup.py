@@ -13,10 +13,10 @@ __credits__ = []
 
 import os
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from ccai.restclient.coreweave.aspectscoreweave import (
-    AspectsCoreweave, DEFAULT_COREWEAVE_ASPECTS
+    AspectsCoreweave
 )
 from ccai.restclient.coreweave.exceptions.coreweaveerrors import (
     CoreweaveTaggingNotSupportedError
@@ -47,7 +47,7 @@ class TagsGroup:
 
     def apply(self, *, resource_type: str, resource_id: str,
               tags: List[Dict[str, str]],
-              aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> None:
+              aspects: Optional[AspectsCoreweave] = None) -> None:
         """
             Apply a neutral tag set to a cloud resource.
 
@@ -58,7 +58,8 @@ class TagsGroup:
                 ``clusters``).
             :param resource_id: The resource identifier.
             :param tags: The neutral tag list (single-entry dicts).
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: ``None``.
 

@@ -16,7 +16,7 @@ Highlights
 - ``CoreweaveClient`` — a ``RestClientBase`` subclass that authenticates against the CoreWeave control plane and mints a scoped ``kubeconfig``.
 - Cloud-level resource enumeration — organizations, projects, clusters, node pools, and accelerator inventories that live outside the Kubernetes API.
 - Hard architectural boundary — this package never speaks the Kubernetes API directly; Kubernetes-shaped work is delegated to ``codecraftai-interop-kubernetes``.
-- Aspects-driven transport — every behaviour-bearing call accepts ``aspects: AspectsRest = DEFAULT_COREWEAVE_ASPECTS``; credentials enter as typed ``CoreweaveApiCredential`` instances from ``codecraftai-credentials``.
+- Aspects-driven transport — every behaviour-bearing call accepts ``aspects: Optional[AspectsCoreweave] = None`` (``None`` applies the constructor's aspects, default ``DEFAULT_COREWEAVE_ASPECTS``); credentials enter as typed ``CoreweaveApiCredential`` instances from ``codecraftai-credentials``.
 
 Repository Structure
 ====================

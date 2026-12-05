@@ -11,10 +11,10 @@ __copyright__ = "Copyright 2026, Code Craft AI LLC"
 __credits__ = []
 
 
-from typing import Any
+from typing import Any, Optional
 
 from ccai.restclient.coreweave.aspectscoreweave import (
-    AspectsCoreweave, DEFAULT_COREWEAVE_ASPECTS
+    AspectsCoreweave
 )
 from ccai.restclient.coreweave.model.coreweaveoperationresult import (
     CoreweaveOperationResult
@@ -41,12 +41,13 @@ class OperationsGroup:
         return
 
     def get(self, *, operation_id: str,
-            aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> CoreweaveOperationResult:
+            aspects: Optional[AspectsCoreweave] = None) -> CoreweaveOperationResult:
         """
             Read the status of a long-running operation.
 
             :param operation_id: The operation identifier.
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: A :class:`CoreweaveOperationResult`.
 
