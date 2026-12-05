@@ -11,10 +11,10 @@ __copyright__ = "Copyright 2026, Code Craft AI LLC"
 __credits__ = []
 
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from ccai.restclient.coreweave.aspectscoreweave import (
-    AspectsCoreweave, DEFAULT_COREWEAVE_ASPECTS
+    AspectsCoreweave
 )
 from ccai.restclient.coreweave.apigroups.groupsupport import collect_paged_items
 from ccai.restclient.coreweave.model.coreweavecluster import CoreweaveCluster
@@ -39,12 +39,13 @@ class ClustersGroup:
         return
 
     def list(self, *, project_id: str,
-             aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> List[CoreweaveCluster]:
+             aspects: Optional[AspectsCoreweave] = None) -> List[CoreweaveCluster]:
         """
             Enumerate the CKS clusters of a project.
 
             :param project_id: The owning project identifier.
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: A list of :class:`CoreweaveCluster` records.
 
@@ -73,12 +74,13 @@ class ClustersGroup:
         return rtnval
 
     def get(self, *, cluster_id: str,
-            aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> CoreweaveCluster:
+            aspects: Optional[AspectsCoreweave] = None) -> CoreweaveCluster:
         """
             Read a single CKS cluster by identifier.
 
             :param cluster_id: The cluster identifier.
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: A :class:`CoreweaveCluster` record.
 

@@ -11,10 +11,10 @@ __copyright__ = "Copyright 2026, Code Craft AI LLC"
 __credits__ = []
 
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from ccai.restclient.coreweave.aspectscoreweave import (
-    AspectsCoreweave, DEFAULT_COREWEAVE_ASPECTS
+    AspectsCoreweave
 )
 from ccai.restclient.coreweave.apigroups.groupsupport import collect_paged_items
 from ccai.restclient.coreweave.model.coreweaveorganization import (
@@ -40,11 +40,12 @@ class OrganizationsGroup:
         return
 
     def list(self, *,
-             aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> List[CoreweaveOrganization]:
+             aspects: Optional[AspectsCoreweave] = None) -> List[CoreweaveOrganization]:
         """
             Enumerate the organizations visible to the credential.
 
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: A list of :class:`CoreweaveOrganization` records.
         """

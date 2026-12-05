@@ -11,12 +11,12 @@ __copyright__ = "Copyright 2026, Code Craft AI LLC"
 __credits__ = []
 
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from ccai.errors.exceptions import HttpNotFoundError
 
 from ccai.restclient.coreweave.aspectscoreweave import (
-    AspectsCoreweave, DEFAULT_COREWEAVE_ASPECTS
+    AspectsCoreweave
 )
 from ccai.restclient.coreweave.apigroups.groupsupport import collect_paged_items
 from ccai.restclient.coreweave.model.coreweavesshkey import CoreweaveSshKey
@@ -42,11 +42,12 @@ class SshKeysGroup:
         return
 
     def list(self, *,
-             aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> List[CoreweaveSshKey]:
+             aspects: Optional[AspectsCoreweave] = None) -> List[CoreweaveSshKey]:
         """
             Enumerate the SSH keys registered with the active project.
 
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: A list of :class:`CoreweaveSshKey` records.
         """
@@ -68,7 +69,7 @@ class SshKeysGroup:
         return rtnval
 
     def register(self, *, name: str, public_key: str,
-                 aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> CoreweaveSshKey:
+                 aspects: Optional[AspectsCoreweave] = None) -> CoreweaveSshKey:
         """
             Register an SSH public key with the active project.
 
@@ -78,7 +79,8 @@ class SshKeysGroup:
 
             :param name: The key name.
             :param public_key: The SSH public-key material.
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: A :class:`CoreweaveSshKey` record.
 
@@ -104,13 +106,14 @@ class SshKeysGroup:
         return rtnval
 
     def delete(self, *, key_id: str,
-               aspects: AspectsCoreweave = DEFAULT_COREWEAVE_ASPECTS) -> None:
+               aspects: Optional[AspectsCoreweave] = None) -> None:
         """
             Delete an SSH key. An unknown key id is treated as success
             (idempotent delete).
 
             :param key_id: The server-assigned key identifier.
-            :param aspects: Behaviour control for the call.
+            :param aspects: Behaviour control for the call; ``None`` uses
+                the client's aspects.
 
             :returns: ``None``.
 

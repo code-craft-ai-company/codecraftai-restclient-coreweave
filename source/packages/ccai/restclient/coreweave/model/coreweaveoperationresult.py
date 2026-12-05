@@ -13,6 +13,10 @@ __credits__ = []
 
 from typing import Any, Dict, Optional
 
+import os
+
+from ccai.restclient.coreweave.exceptions.coreweaveerrors import CoreweaveError
+
 
 TERMINAL_STATUSES = ("succeeded", "failed", "cancelled")
 
@@ -60,11 +64,21 @@ class CoreweaveOperationResult:
             :param payload: The decoded API object.
 
             :returns: A populated :class:`CoreweaveOperationResult`.
+
+            :raises: :class:`CoreweaveError` when the payload carries a
+                ``status`` that is not a string.
         """
         operation_id = payload.get("operation_id", "")
         if operation_id == "":
             operation_id = payload.get("id", "")
         status = payload.get("status", "")
+        if not isinstance(status, str):
+            err_msg_lines = ["A CoreWeave operation payload carried a "
+                             "non-string status."]
+            err_msg_lines.append("OPERATION: {}".format(operation_id))
+            err_msg_lines.append("STATUS: {!r}".format(status))
+            err_msg = os.linesep.join(err_msg_lines)
+            raise CoreweaveError(err_msg)
         resource_ref = payload.get("resource_ref", None)
         detail = payload.get("detail", None)
 

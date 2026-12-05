@@ -1,6 +1,6 @@
 [project]
 name = "codecraftai-restclient-coreweave"
-version = "1.2.1"
+version = "1.3.0"
 description = "Code Craft AI - CoreWeave restclient"
 readme = "README.rst"
 license = "LicenseRef-CodeCraftAI-Source-Available"
@@ -20,7 +20,7 @@ dependencies = [
     "pyyaml>=6.0.2,<7.0.0",
     "codecraftai-foundations>=1.0.0,<2.0.0",
     "codecraftai-credentials>=1.0.0,<2.0.0",
-    "codecraftai-restclient-base>=1.0.0,<2.0.0",
+    "codecraftai-restclient-base>=1.3.0,<2.0.0",
 ]
 
 [project.urls]
